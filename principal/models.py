@@ -2,6 +2,9 @@ from django.db import models
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from datetime import timedelta
+from django.core.validators import RegexValidator
+from django.core.validators import MaxValueValidator
+from django.utils import timezone
 
 # Create your models here.
 class Autor(models.Model):
@@ -56,8 +59,23 @@ class Socio(models.Model):
     )
     nombre = models.CharField(max_length=100)
     apellidos = models.CharField(max_length=150)
-    telefono = models.CharField(max_length=20)
-    fecha_alta = models.DateField()
+    telefono = models.CharField(
+        max_length=20,
+        validators=[
+            RegexValidator(
+                regex=r"^(?:[6789]\d{8}|\+34\s?[6789]\d{8})$",
+                message="Introduce un teléfono español válido, con o sin prefijo +34."
+            )
+        ]
+    )
+    fecha_alta = models.DateField(
+        validators=[
+            MaxValueValidator(
+                limit_value=timezone.localdate,
+                message="La fecha de alta no puede ser posterior a la actual."
+            )
+        ]
+    )
 
     def __str__(self):
         return f"{self.apellidos}, {self.nombre}"
