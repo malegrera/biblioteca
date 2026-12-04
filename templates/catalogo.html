@@ -8,21 +8,46 @@
         <h1 class="display-5 fw-bold text-primary mb-4">
             Catálogo de libros
         </h1>
+        <form method="get" class="mb-4" id="formBusqueda">
+            <div class="input-group">
+                <input type="search"
+                       name="q"
+                       class="form-control"
+                       placeholder="Buscar libros..."
+                       aria-label="Buscar libros"
+                       value="{{ busqueda }}">
+                <select name="categoria"
+                        class="form-select"
+                        aria-label="Filtrar por categoría">
+                    <option value="">Todas las categorías</option>
 
-        <div class="row g-4">
+                    {% for categoria in categorias %}
+                        <option value="{{ categoria.id }}">
+                            {{ categoria.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-primary">
+                    Buscar
+                </button>
+
+                <a href="{% url 'catalogo' %}" class="btn btn-outline-secondary">
+                    Limpiar
+                </a>
+            </div>
+        </form>
+        <div class="row g-4" id="resultadosLibros" data-sin-portada="{% static 'img/sinportada.png' %}">
             {% for libro in libros %}
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100">
+                    <div class="card h-100 pt-3">
                         {% if libro.portada %}
                             <img src="{{ libro.portada.url }}"
-                                 class="card-img-top"
-                                 alt="Portada de {{ libro.titulo }}"
-                                 style="height: 300px; object-fit: contain;">
+                                 class="card-img-top portada-catalogo"
+                                 alt="Portada de {{ libro.titulo }}">
                         {% else %}
                             <img src="{% static 'img/sinportada.png' %}"
-                                 class="card-img-top"
-                                 alt="Portada no disponible"
-                                 style="height: 300px; object-fit: contain;">
+                                 class="card-img-top portada-catalogo"
+                                 alt="Portada no disponible">
                         {% endif %}
                         <div class="card-body">
                             <h2 class="card-title h5">
@@ -76,4 +101,5 @@
             {% endfor %}
         </div>
     </section>
+    <script src="{% static 'js/catalogo.js' %}" defer></script>
 {% endblock %}

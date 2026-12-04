@@ -20,6 +20,21 @@
         de forma sencilla.
     </p>
 
+    <form method="get" action="{% url 'catalogo' %}"
+       class="col-12 col-md-8 col-lg-6 mx-auto mb-4">
+
+    <div class="input-group">
+        <input type="search"
+               name="q"
+               class="form-control"
+               placeholder="Buscar por título, autor o ISBN..."
+               aria-label="Buscar libros">
+
+        <button type="submit" class="btn btn-primary">
+            Buscar
+        </button>
+    </div>
+    </form>
     <div class="d-flex flex-wrap justify-content-center gap-2">
         <a href="{% url 'catalogo' %}" class="btn btn-primary btn-lg">
             Explorar catálogo

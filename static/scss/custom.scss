@@ -11,3 +11,9 @@ $font-family-sans-serif: Arial, sans-serif;
 
 // Importar Bootstrap
 @import "../../node_modules/bootstrap/scss/bootstrap";
+
+// Portadas del catálogo
+.portada-catalogo {
+    height: 300px;
+    object-fit: contain;
+}

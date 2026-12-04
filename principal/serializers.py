@@ -3,6 +3,12 @@ from .models import Libro, Ejemplar, Prestamo
 
 
 class LibroSerializer(serializers.ModelSerializer):
+    autores = serializers.SlugRelatedField(
+        many=True, read_only=True, slug_field="nombre"
+    )
+    categorias = serializers.SlugRelatedField(
+        many=True, read_only=True, slug_field="nombre"
+    )
     disponibles = serializers.SerializerMethodField()
 
     class Meta:
