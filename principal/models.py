@@ -10,6 +10,10 @@ from django.utils import timezone
 class Autor(models.Model):
     nombre = models.CharField(max_length=150)
 
+    class Meta:
+        verbose_name = "Autor"
+        verbose_name_plural = "Autores"
+
     def __str__(self):
         return self.nombre
 
@@ -17,6 +21,9 @@ class Categoria(models.Model):
     nombre = models.CharField(max_length=100, unique=True)
     descripcion = models.TextField(blank=True)
 
+    class Meta:
+        verbose_name = "Categoría"
+        verbose_name_plural = "Categorías"
     def __str__(self):
         return self.nombre
 
@@ -48,6 +55,10 @@ class Ejemplar(models.Model):
         ],
         default='activo'
     )
+
+    class Meta:
+        verbose_name = "Ejemplar"
+        verbose_name_plural = "Ejemplares"
 
     def __str__(self):
         return f"{self.libro.titulo} ({self.codigo_inventario})"
@@ -88,6 +99,9 @@ class Prestamo(models.Model):
     fecha_devolucion = models.DateField(null=True, blank=True)
 
     class Meta:
+        verbose_name = "Préstamo"
+        verbose_name_plural = "Préstamos"
+
         constraints = [
             models.UniqueConstraint(
                 fields=["ejemplar"],

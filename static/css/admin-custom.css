@@ -1,0 +1,9 @@
+﻿/* Fondo del panel */
+.app-main {
+    background-color: #f7f5f0;
+}
+
+/* Menú lateral */
+.app-sidebar {
+    --bs-secondary-bg-rgb: 53, 92, 75;
+}

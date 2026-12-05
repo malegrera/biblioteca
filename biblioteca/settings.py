@@ -39,6 +39,7 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -186,3 +187,17 @@ SECURE_SSL_REDIRECT = os.environ.get("DYNO") is not None
 CSRF_TRUSTED_ORIGINS = [
     "https://biblioteca-tfm-fe69317c448f.herokuapp.com",
 ]
+
+JAZZMIN_SETTINGS = {
+    "site_title": "Gestión de la biblioteca",
+    "site_header": "Biblioteca",
+    "site_brand": "Biblioteca",
+    "site_logo": "img/logo.png",
+    "site_logo_classes": "rounded",
+    "welcome_sign": "Gestión de la biblioteca",
+    "copyright": "Biblioteca de la asociación sindical",
+    "custom_css": "css/admin-custom.css",
+    "topmenu_links": [
+        {"name": "Volver a la biblioteca", "url": "inicio"},
+],
+}
