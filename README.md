@@ -12,7 +12,7 @@ Aplicación web para gestionar la biblioteca de una asociación, desarrollada co
 - PostgreSQL (producción)
 - Django Jazzmin (personalización del panel de administración)
 - Cloudinary (almacenamiento de portadas en producción)
-- Heroku (despliegue de la apliación)
+- Heroku (despliegue de la aplicación)
 
 ## Requisitos previos
 
