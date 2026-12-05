@@ -8,7 +8,11 @@ Aplicación web para gestionar la biblioteca de una asociación, desarrollada co
 - Django REST Framework
 - HTML, CSS y JavaScript
 - Bootstrap y Sass
-- PostgreSQL (pendiente de configuración)
+- SQLite (desarrollo)
+- PostgreSQL (producción)
+- Django Jazzmin (personalización del panel de administración)
+- Cloudinary (almacenamiento de portadas en producción)
+- Heroku (despliegue de la apliación)
 
 ## Requisitos previos
 
@@ -42,24 +46,54 @@ Para instalar y ejecutar la aplicación es necesario tener instalado:
    ```powershell
    npm install
    ```
+6. Compilar los estilos Sass:
    
-6. Aplicar las migraciones:
+   ```powershell
+   npm run css:build
+   ```
+
+7. Aplicar las migraciones:
 
    ```powershell
    python manage.py migrate
    ```
 
-7. Iniciar el servidor:
+8. Iniciar el servidor:
 
    ```powershell
    python manage.py runserver
    ```
 
-8. Abrir en el navegador:
+9. Abrir en el navegador:
 
    http://127.0.0.1:8000/
 
+## Funcionalidades implementadas
+
+- Consulta del catálogo de libros.
+- Búsqueda de libros y filtrado por categorías.
+- Autenticación de usuarios y control de acceso.
+- Consulta de préstamos por parte de los socios.
+- Gestión de libros, autores, categorías, ejemplares,
+  socios y préstamos.
+- Control de disponibilidad de ejemplares y registro
+  de devoluciones.
+- API REST para la consulta de libros.
+
+## Despliegue
+
+La aplicación está desplegada en Heroku, utilizando PostgreSQL 
+como base de datos y Cloudinary para el almacenamiento de las 
+portadas de los libros.
+
+[Acceder a la aplicación](https://biblioteca-tfm-fe69317c448f.herokuapp.com/)
+
 ## Estado del proyecto
 
-El proyecto se encuentra en fase de desarrollo. 
-Actualmente dispone de una página de inicio y una estructura inicial sobre la que se añadirán las funcionalidades de gestión de la biblioteca.
+El proyecto se encuentra en fase de desarrollo. Actualmente 
+dispone de una primera versión funcional desplegada en Heroku, 
+que incluye las principales funcionalidades de consulta y 
+gestión de la biblioteca.
+
+En la siguiente fase se completarán las pruebas y se incorporarán 
+mejoras de funcionalidad, usabilidad y accesibilidad.
