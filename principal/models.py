@@ -1,7 +1,6 @@
-from django.db import models
+from django.db import models, transaction
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from datetime import timedelta
 from django.core.validators import RegexValidator
 from django.core.validators import MaxValueValidator
 from django.utils import timezone
@@ -46,7 +45,13 @@ class Libro(models.Model):
 
 class Ejemplar(models.Model):
     libro = models.ForeignKey(Libro, on_delete=models.PROTECT)
-    codigo_inventario = models.CharField(max_length=50, unique=True)
+    codigo_inventario = models.CharField(
+        verbose_name="Código de inventario",
+        max_length=50,
+        unique=True,
+        editable=False,
+        null=True
+    )
     estado = models.CharField(
         max_length=20,
         choices=[
@@ -59,6 +64,14 @@ class Ejemplar(models.Model):
     class Meta:
         verbose_name = "Ejemplar"
         verbose_name_plural = "Ejemplares"
+
+    @transaction.atomic
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
+        if not self.codigo_inventario:
+            self.codigo_inventario = f"BIB-{self.pk:04d}"
+            super().save(update_fields=["codigo_inventario"])
 
     def __str__(self):
         return f"{self.libro.titulo} ({self.codigo_inventario})"
@@ -113,7 +126,9 @@ class Prestamo(models.Model):
     def clean(self):
         super().clean()
 
-        if self.ejemplar_id and self.ejemplar.estado == "fuera_servicio":
+        if (self.ejemplar_id and self.fecha_devolucion is None
+            and self.ejemplar.estado == "fuera_servicio"
+        ):
             raise ValidationError(
                 "No se puede prestar un ejemplar fuera de servicio."
             )
@@ -127,7 +142,7 @@ class Prestamo(models.Model):
                 raise ValidationError(
                     "Este socio ya tiene 3 préstamos activos."
                 )
-        if self.fecha_devolucion is None:
+        if self.ejemplar_id and self.fecha_devolucion is None:
             prestamos_activos = Prestamo.objects.filter(
                 ejemplar=self.ejemplar,
                 fecha_devolucion__isnull=True
