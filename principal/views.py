@@ -1,4 +1,4 @@
-from django.db.models import Count, Q
+from django.db.models import Count, Q, F
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -67,7 +67,11 @@ def mis_prestamos(request):
 
     prestamos = Prestamo.objects.filter(
         socio=socio
-    ).select_related("ejemplar__libro").order_by("-fecha_prestamo")
+    ).select_related("ejemplar__libro").order_by(
+        F("fecha_devolucion").desc(nulls_first=True),
+        "fecha_vencimiento",
+        "-fecha_prestamo"
+    )
 
     return render(request, "mis_prestamos.html", {
         "prestamos": prestamos

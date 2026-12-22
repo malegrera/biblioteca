@@ -165,5 +165,13 @@ class Prestamo(models.Model):
                     "a la fecha del préstamo."
                 )
 
+    @property
+    def estado(self):
+        if self.fecha_devolucion:
+            return "Devuelto"
+        if self.fecha_vencimiento < timezone.localdate():
+            return "Vencido"
+        return "Activo"
+
     def __str__(self):
         return f"{self.socio} - {self.ejemplar.libro.titulo} ({self.ejemplar.codigo_inventario})"

@@ -84,11 +84,7 @@ class PrestamoAdmin(admin.ModelAdmin):
 
     @admin.display(description="Estado")
     def estado(self, obj):
-        if obj.fecha_devolucion:
-            return "Devuelto"
-        if obj.fecha_vencimiento < timezone.localdate():
-            return "Vencido"
-        return "Activo"
+        return obj.estado
 
     class Media:
         js = ("js/prestamos.js",)
