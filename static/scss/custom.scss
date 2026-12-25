@@ -1,13 +1,39 @@
 ﻿// Colores personalizados
-$primary: #355c4b;
-$secondary: #d9b88f;
+$primary: #325749;
+$secondary: #668a77;
 $success: #60876a;
-$light: #f7f5f0;
+$light: #f5f3ed;
 $dark: #26352e;
+$accent: #c5a675;
+$body-color: $dark;
+$body-bg: $light;
 
-// Bordes y tipografía
+// Tipografía Lato
+@font-face {
+    font-family: 'Lato';
+    src: url('../lato/lato-latin-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lato';
+    src: url('../lato/lato-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+$font-family-sans-serif: 'Lato', Arial, sans-serif;
+$h1-font-size: 2.125rem; // 34 px
+$h2-font-size: 1.5rem;   // 24 px
+$font-size-base: 1rem;    // 16 px
+$small-font-size: 0.875em;
+
+// Bordes
 $border-radius: 0.75rem;
-$font-family-sans-serif: Arial, sans-serif;
+
 
 // Importar Bootstrap
 @import "../../node_modules/bootstrap/scss/bootstrap";
@@ -20,8 +46,8 @@ $font-family-sans-serif: Arial, sans-serif;
 
 // Imagen de la página de inicio
 .hero-biblioteca {
-    width: 100%;
-    max-height: clamp(250px, 28vw, 380px);
-    object-fit: cover;
-    object-position: center top;
+    width: auto;
+    max-width: 100%;
+    max-height: clamp(150px, 20vw, 250px);
+    border-radius: $border-radius;
 }

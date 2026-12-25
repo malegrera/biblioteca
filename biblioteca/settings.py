@@ -141,6 +141,8 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
     BASE_DIR / "node_modules" / "bootstrap" / "dist",
+    ("lato", BASE_DIR / "node_modules" / "@fontsource" / "lato" / "files"),
+    ("bootstrap-icons", BASE_DIR / "node_modules/bootstrap-icons/font"),
 ]
 
 STATIC_ROOT = BASE_DIR / "staticfiles"

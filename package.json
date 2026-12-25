@@ -14,8 +14,10 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@fontsource/lato": "^6.0.0",
     "bootstrap": "^5.3.8",
-     "sass": "^1.107.1"
+    "bootstrap-icons": "^1.13.2",
+    "sass": "^1.107.1"
   },
   "devDependencies": {
     "sass": "^1.107.1"

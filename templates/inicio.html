@@ -11,19 +11,19 @@
          width="1600"
          height="600">
 
-    <h1 class="display-5 fw-bold text-primary mb-3">
-        Biblioteca de la asociación sindical
+    <h1 class="fw-bold text-primary mb-3">
+        Un espacio para compartir conocimiento
     </h1>
 
-    <p class="lead text-secondary mb-4">
+    <p class="lead text-dark mb-4">
         Consulta nuestro catálogo de libros y gestiona tus préstamos
         de forma sencilla.
     </p>
 
     <form method="get" action="{% url 'catalogo' %}"
-       class="col-12 col-md-8 col-lg-6 mx-auto mb-4">
+       class="col-12 col-lg-8 mx-auto mb-4">
 
-    <div class="input-group">
+    <div class="input-group input-group-lg">
         <input type="search"
                name="q"
                class="form-control"
@@ -62,7 +62,7 @@
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body text-center p-4">
-                        <h2 class="h5 text-primary">Catálogo de libros</h2>
+                        <h2 class="h5 text-primary"><i class="bi bi-book" aria-hidden="true"></i> Catálogo de libros</h2>
                         <p class="card-text">
                             Descubre los libros disponibles en la biblioteca.
                         </p>
