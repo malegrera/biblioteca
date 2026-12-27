@@ -51,3 +51,43 @@ $border-radius: 0.75rem;
     max-height: clamp(150px, 20vw, 250px);
     border-radius: $border-radius;
 }
+
+// Adaptación de las tablas de préstamos a dispositivos móviles
+@include media-breakpoint-down(md) {
+    .tabla-prestamos {
+        display: block;
+
+        thead {
+            @include visually-hidden();
+        }
+
+        tbody {
+            display: block;
+        }
+
+        tr {
+            display: block;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border: 1px solid $border-color;
+            border-radius: $border-radius;
+        }
+
+        td {
+            display: block;
+            padding: 0.375rem 0;
+            border: 0;
+            box-shadow: none;
+            text-align: right;
+            overflow-wrap: anywhere;
+
+            &::before {
+                content: attr(data-label);
+                float: left;
+                margin-right: 1rem;
+                font-weight: 700;
+                color: $primary;
+            }
+        }
+    }
+}

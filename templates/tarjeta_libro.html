@@ -51,8 +51,7 @@
 
                 <span class="disponibilidad {% if libro.disponibles > 0 %}text-success{% else %}text-danger{% endif %}">
         {% if libro.disponibles > 0 %}
-            {{ libro.disponibles }} ejemplar{{ libro.disponibles|pluralize:"es" }} disponible
-            {{ libro.disponibles|pluralize }}
+            {{ libro.disponibles }} ejemplar{{ libro.disponibles|pluralize:"es" }} disponible{{ libro.disponibles|pluralize }}
         {% else %}
             No disponible
         {% endif %}

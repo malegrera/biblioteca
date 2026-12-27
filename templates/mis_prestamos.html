@@ -3,43 +3,72 @@
 {% block title %}Mis préstamos | Biblioteca{% endblock %}
 
 {% block content %}
-    <section class="py-5">
-        <h1 class="display-5 fw-bold text-primary mb-4">
+    <section class="pb-5">
+        <h1 class="fw-bold text-primary mb-4">
             Mis préstamos
         </h1>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex d-md-block align-items-center gap-2">
+                        <i class="bi bi-book text-primary" aria-hidden="true"></i>
+                        Préstamos activos
+                        <p class="fs-4 fw-bold mb-0 ms-auto">{{ activos|length }}</p>
+                    </div>
+                </div>
+            </div>
 
-        {% if prestamos %}
-            <div class="table-responsive">
-                <table class="table table-striped align-middle">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex d-md-block align-items-center gap-2">
+                        <i class="bi bi-check-circle text-success" aria-hidden="true"></i>
+                        Devueltos
+                        <p class="fs-4 fw-bold mb-0 ms-auto">{{ devueltos|length }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex d-md-block align-items-center gap-2">
+                        <i class="bi bi-exclamation-circle {% if vencidos %}text-danger{% else %}text-primary{% endif %}"
+   aria-hidden="true"></i>
+                        Vencidos
+                        <p class="fs-4 fw-bold mb-0 ms-auto">{{ vencidos }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h2 class="fw-bold text-primary mb-3">Préstamos activos</h2>
+
+        {% if activos %}
+            <div class="table-responsive mb-4">
+                <table class="table table-striped align-middle tabla-prestamos">
                     <thead>
                     <tr>
                         <th scope="col">Libro</th>
                         <th scope="col">Fecha de préstamo</th>
                         <th scope="col">Fecha de vencimiento</th>
-                        <th scope="col">Fecha de devolución</th>
                         <th scope="col">Estado</th>
                     </tr>
                     </thead>
                     <tbody>
-                    {% for prestamo in prestamos %}
+                    {% for prestamo in activos %}
                         <tr>
-                            <td>{{ prestamo.ejemplar.libro.titulo }}</td>
-                            <td>{{ prestamo.fecha_prestamo|date:"d/m/Y" }}</td>
-                            <td>{{ prestamo.fecha_vencimiento|date:"d/m/Y" }}</td>
-                            <td>
-                                {% if prestamo.fecha_devolucion %}
-                                    {{ prestamo.fecha_devolucion|date:"d/m/Y" }}
+                            <td data-label="Libro">{{ prestamo.ejemplar.libro.titulo }}</td>
+                            <td data-label="Préstamo">{{ prestamo.fecha_prestamo|date:"d/m/Y" }}</td>
+                            <td data-label="Vencimiento">{{ prestamo.fecha_vencimiento|date:"d/m/Y" }}</td>
+                            <td data-label="Estado">
+                                {% if prestamo.fecha_vencimiento < hoy %}
+                                    <span class="badge bg-danger">
+                                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                                    Vencido
+                                </span>
                                 {% else %}
-                                    —
-                                {% endif %}
-                            </td>
-                            <td>
-                                {% if prestamo.estado == "Devuelto" %}
-                                    <span class="badge bg-success">Devuelto</span>
-                                {% elif prestamo.estado == "Vencido" %}
-                                    <span class="badge bg-danger">Vencido</span>
-                                {% else %}
-                                    <span class="badge bg-warning text-dark">En préstamo</span>
+                                    <span class="badge bg-primary">
+                                    <i class="bi bi-book" aria-hidden="true"></i>
+                                    En préstamo
+                                </span>
                                 {% endif %}
                             </td>
                         </tr>
@@ -48,7 +77,39 @@
                 </table>
             </div>
         {% else %}
-            <p>No tienes préstamos registrados.</p>
+            <p class="mb-4">Actualmente no tienes préstamos activos.</p>
+        {% endif %}
+
+        <h2 class="fw-bold text-primary mb-3">Historial de devoluciones</h2>
+
+        {% if devueltos %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle tabla-prestamos">
+                    <thead>
+                    <tr>
+                        <th scope="col">Libro</th>
+                        <th scope="col">Fecha de préstamo</th>
+                        <th scope="col">Fecha de vencimiento</th>
+                        <th scope="col">Fecha de devolución</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for prestamo in devueltos %}
+                        <tr>
+                            <td data-label="Libro">{{ prestamo.ejemplar.libro.titulo }}</td>
+                            <td data-label="Préstamo">{{ prestamo.fecha_prestamo|date:"d/m/Y" }}</td>
+                            <td data-label="Vencimiento">{{ prestamo.fecha_vencimiento|date:"d/m/Y" }}</td>
+                            <td data-label="Devolución">
+                                <i class="bi bi-check-circle text-success" aria-hidden="true"></i>
+                                {{ prestamo.fecha_devolucion|date:"d/m/Y" }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>Todavía no has realizado ninguna devolución.</p>
         {% endif %}
     </section>
 {% endblock %}

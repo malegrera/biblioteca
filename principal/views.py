@@ -2,6 +2,7 @@ from django.db.models import Count, Q, F
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.utils import timezone
 from django.core.exceptions import PermissionDenied
 from .serializers import LibroSerializer
 from rest_framework.generics import ListAPIView, RetrieveAPIView
@@ -92,9 +93,25 @@ def mis_prestamos(request):
         "fecha_vencimiento",
         "-fecha_prestamo"
     )
+    hoy = timezone.localdate()
+
+    activos = []
+    devueltos = []
+    vencidos = 0
+
+    for prestamo in prestamos:
+        if prestamo.fecha_devolucion:
+            devueltos.append(prestamo)
+        else:
+            activos.append(prestamo)
+            if prestamo.fecha_vencimiento < hoy:
+                vencidos += 1
 
     return render(request, "mis_prestamos.html", {
-        "prestamos": prestamos
+        "activos": activos,
+        "devueltos": devueltos,
+        "vencidos": vencidos,
+        "hoy": hoy
     })
 
 class LibroListAPIView(ListAPIView):
