@@ -40,7 +40,7 @@ $border-radius: 0.75rem;
 
 // Portadas del catálogo
 .portada-catalogo {
-    height: 300px;
+    height: clamp(10rem, 16vw, 15rem);
     object-fit: contain;
 }
 

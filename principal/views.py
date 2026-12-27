@@ -1,19 +1,18 @@
 from django.db.models import Count, Q, F
 from django.http import HttpResponse
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from .serializers import LibroSerializer
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from .models import Libro, Prestamo, Ejemplar, Socio, Categoria
 
-
-def catalogo(request: object) -> HttpResponse:
+def libros_con_disponibilidad():
     prestamos_activos = Prestamo.objects.filter(
         fecha_devolucion__isnull=True
     ).values("ejemplar_id")
 
-    libros = Libro.objects.annotate(
+    return Libro.objects.annotate(
         disponibles=Count(
             "ejemplar",
             filter=(
@@ -23,7 +22,13 @@ def catalogo(request: object) -> HttpResponse:
             distinct=True
         )
     )
-    busqueda = request.GET.get("q", "").strip()
+
+def filtrar_libros(parametros):
+    libros = libros_con_disponibilidad()
+
+    busqueda = parametros.get("q", "").strip()
+    categoria = parametros.get("categoria")
+    disponible = parametros.get("disponible")
 
     if busqueda:
         libros = libros.filter(
@@ -33,12 +38,27 @@ def catalogo(request: object) -> HttpResponse:
             | Q(editorial__icontains=busqueda)
             | Q(categorias__nombre__icontains=busqueda)
         ).distinct()
+
+    if categoria and categoria.isdecimal():
+        libros = libros.filter(categorias__id=categoria)
+
+    if disponible == "1":
+        libros = libros.filter(disponibles__gt=0)
+
+    return libros
+
+def catalogo(request: object) -> HttpResponse:
+    libros = filtrar_libros(request.GET)
     categorias = Categoria.objects.all().order_by("nombre")
+
     return render(request, "catalogo.html", {
         "libros": libros,
-        "busqueda": busqueda,
-        "categorias": categorias
+        "busqueda": request.GET.get("q", "").strip(),
+        "categorias": categorias,
+        "categoria": request.GET.get("categoria"),
+        "disponible": request.GET.get("disponible") == "1"
     })
+
 def detalle_libro(request, libro_id):
     libro = get_object_or_404(Libro, id=libro_id)
 
@@ -61,7 +81,7 @@ def detalle_libro(request, libro_id):
 @login_required
 def mis_prestamos(request):
     if request.user.is_staff:
-        raise PermissionDenied
+        return redirect("admin:index")
 
     socio = get_object_or_404(Socio, usuario=request.user)
 
@@ -81,22 +101,7 @@ class LibroListAPIView(ListAPIView):
     serializer_class = LibroSerializer
 
     def get_queryset(self):
-        libros = Libro.objects.all()
-        busqueda = self.request.query_params.get("q", "").strip()
-
-        if busqueda:
-            libros = libros.filter(
-                Q(titulo__icontains=busqueda)
-                | Q(autores__nombre__icontains=busqueda)
-                | Q(isbn__icontains=busqueda)
-                | Q(editorial__icontains=busqueda)
-                | Q(categorias__nombre__icontains=busqueda)
-            ).distinct()
-        categoria = self.request.query_params.get("categoria")
-
-        if categoria:
-            libros = libros.filter(categorias__id=categoria)
-        return libros
+        return filtrar_libros(self.request.query_params)
 
 class LibroDetailAPIView(RetrieveAPIView):
     queryset = Libro.objects.all()

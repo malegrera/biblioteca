@@ -4,12 +4,12 @@
 {% block title %}Catálogo | Biblioteca{% endblock %}
 
 {% block content %}
-    <section class="py-5">
-        <h1 class="display-5 fw-bold text-primary mb-4">
+    <section class="pb-5">
+        <h1 class="fw-bold text-primary mb-4">
             Catálogo de libros
         </h1>
         <form method="get" class="mb-4" id="formBusqueda">
-            <div class="input-group">
+            <div class="d-flex flex-column flex-md-row gap-3 mb-3">
                 <input type="search"
                        name="q"
                        class="form-control"
@@ -35,71 +35,28 @@
                     Limpiar
                 </a>
             </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="disponible" id="disponible" value="1"
+                       {% if disponible %}checked{% endif %}>
+                <label class="form-check-label" for="disponible">
+                    Solo libros disponibles
+                </label>
+            </div>
         </form>
+        <p id="numeroResultados" class="small mb-3" aria-live="polite">
+            {{ libros|length }} resultado{{ libros|length|pluralize }}
+        </p>
         <div class="row g-4" id="resultadosLibros" data-sin-portada="{% static 'img/sinportada.png' %}">
             {% for libro in libros %}
-                <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 pt-3">
-                        {% if libro.portada %}
-                            <img src="{{ libro.portada.url }}"
-                                 class="card-img-top portada-catalogo"
-                                 alt="Portada de {{ libro.titulo }}">
-                        {% else %}
-                            <img src="{% static 'img/sinportada.png' %}"
-                                 class="card-img-top portada-catalogo"
-                                 alt="Portada no disponible">
-                        {% endif %}
-                        <div class="card-body">
-                            <h2 class="card-title h5">
-                                <a href="{% url 'detalle_libro' libro.id %}"
-                                   class="text-decoration-none">
-                                    {{ libro.titulo }}
-                                </a>
-                            </h2>
-                            <p class="card-text">
-                                <strong>Autores:</strong>
-                                {% for autor in libro.autores.all %}
-                                    {{ autor.nombre }}{% if not forloop.last %}, {% endif %}
-                                {% empty %}
-                                    Sin autores registrados
-                                {% endfor %}
-                            </p>
-
-                            <p class="card-text">
-                                <strong>Categorías:</strong>
-                                {% for categoria in libro.categorias.all %}
-                                    {{ categoria.nombre }}{% if not forloop.last %}, {% endif %}
-                                {% empty %}
-                                    Sin categorías registradas
-                                {% endfor %}
-                            </p>
-
-                            <p class="card-text">
-                                <strong>Editorial:</strong> {{ libro.editorial }}
-                            </p>
-
-                            <p class="card-text">
-                                <strong>Año:</strong> {{ libro.anio_publicacion }}
-                            </p>
-                            <p class="card-text">
-                                <strong>Disponibilidad:</strong>
-                                {% if libro.disponibles > 0 %}
-                                    <span class="text-success">
-                                        {{ libro.disponibles }} ejemplar(es) disponible(s)
-                                     </span>
-                                {% else %}
-                                    <span class="text-danger">
-                                         No disponible
-                                    </span>
-                                {% endif %}
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                {% include "tarjeta_libro.html" %}
             {% empty %}
                 <p>No hay libros disponibles en el catálogo.</p>
             {% endfor %}
         </div>
     </section>
+    <template id="plantillaLibro">
+        {% include "tarjeta_libro.html" only %}
+    </template>
     <script src="{% static 'js/catalogo.js' %}" defer></script>
 {% endblock %}

@@ -4,57 +4,57 @@
 
 {% block content %}
 
-<section class="py-3 text-center">
-    <img src="{% static 'img/hero.png' %}"
-         alt="Ilustración de la biblioteca"
-         class="img-fluid rounded-3 mb-4 hero-biblioteca"
-         width="1600"
-         height="600">
+    <section class="py-3 text-center">
+        <img src="{% static 'img/hero.png' %}"
+             alt="Ilustración de la biblioteca"
+             class="img-fluid rounded-3 mb-4 hero-biblioteca"
+             width="1600"
+             height="600">
 
-    <h1 class="fw-bold text-primary mb-3">
-        Un espacio para compartir conocimiento
-    </h1>
+        <h1 class="fw-bold text-primary mb-3">
+            Un espacio para compartir conocimiento
+        </h1>
 
-    <p class="lead text-dark mb-4">
-        Consulta nuestro catálogo de libros y gestiona tus préstamos
-        de forma sencilla.
-    </p>
+        <p class="lead text-dark mb-4">
+            Consulta nuestro catálogo de libros y gestiona tus préstamos
+            de forma sencilla.
+        </p>
 
-    <form method="get" action="{% url 'catalogo' %}"
-       class="col-12 col-lg-8 mx-auto mb-4">
+        <form method="get" action="{% url 'catalogo' %}"
+              class="col-12 col-lg-8 mx-auto mb-4">
 
-    <div class="input-group input-group-lg">
-        <input type="search"
-               name="q"
-               class="form-control"
-               placeholder="Buscar por título, autor o ISBN..."
-               aria-label="Buscar libros">
+            <div class="input-group input-group-lg">
+                <input type="search"
+                       name="q"
+                       class="form-control"
+                       placeholder="Buscar por título, autor o ISBN..."
+                       aria-label="Buscar libros">
 
-        <button type="submit" class="btn btn-primary">
-            Buscar
-        </button>
-    </div>
-    </form>
-    <div class="d-flex flex-wrap justify-content-center gap-2">
-        <a href="{% url 'catalogo' %}" class="btn btn-primary btn-lg">
-            Explorar catálogo
-        </a>
+                <button type="submit" class="btn btn-primary">
+                    Buscar
+                </button>
+            </div>
+        </form>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="{% url 'catalogo' %}" class="btn btn-primary btn-lg">
+                Explorar catálogo
+            </a>
 
-        {% if user.is_authenticated %}
-            {% if user.is_staff %}
-                <a href="{% url 'admin:index' %}"
-                   class="btn btn-outline-primary btn-lg">
-                    Administración
-                </a>
-            {% else %}
-                <a href="{% url 'mis_prestamos' %}"
-                   class="btn btn-outline-primary btn-lg">
-                    Mis préstamos
-                </a>
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <a href="{% url 'admin:index' %}"
+                       class="btn btn-outline-primary btn-lg">
+                        Administración
+                    </a>
+                {% else %}
+                    <a href="{% url 'mis_prestamos' %}"
+                       class="btn btn-outline-primary btn-lg">
+                        Mis préstamos
+                    </a>
+                {% endif %}
             {% endif %}
-        {% endif %}
-    </div>
-</section>
+        </div>
+    </section>
 
 
     <section class="py-4">
@@ -62,7 +62,12 @@
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body text-center p-4">
-                        <h2 class="h5 text-primary"><i class="bi bi-book" aria-hidden="true"></i> Catálogo de libros</h2>
+                        <h2 class="h5 text-primary">
+                            <i class="bi bi-book" aria-hidden="true"></i>
+                            <a href="{% url 'catalogo' %}"
+                               class="stretched-link text-decoration-none">
+                                Catálogo de libros
+                            </a></h2>
                         <p class="card-text">
                             Descubre los libros disponibles en la biblioteca.
                         </p>
@@ -73,7 +78,13 @@
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body text-center p-4">
-                        <h2 class="h5 text-primary">Disponibilidad</h2>
+                        <h2 class="h5 text-primary">
+                            <i class="bi bi-check-circle" aria-hidden="true"></i>
+                            <a href="{% url 'catalogo' %}?disponible=1"
+                               class="stretched-link text-decoration-none">
+                                Disponibilidad
+                            </a>
+                        </h2>
                         <p class="card-text">
                             Consulta cuántos ejemplares hay disponibles
                             de cada libro.
@@ -85,7 +96,13 @@
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body text-center p-4">
-                        <h2 class="h5 text-primary">Mis préstamos</h2>
+                        <h2 class="h5 text-primary">
+                            <i class="bi bi-clock-history" aria-hidden="true"></i>
+                            <a href="{% url 'mis_prestamos' %}"
+                               class="stretched-link text-decoration-none">
+                                Mis préstamos
+                            </a>
+                        </h2>
                         <p class="card-text">
                             Accede a tus préstamos activos y consulta
                             tu historial de devoluciones.

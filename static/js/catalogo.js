@@ -1,18 +1,21 @@
 ﻿const formulario = document.getElementById("formBusqueda");
 const resultados = document.getElementById("resultadosLibros");
+const plantilla = document.getElementById("plantillaLibro");
+const numeroResultados = document.getElementById("numeroResultados");
+
 formulario.elements["categoria"].addEventListener("change", () => {
+    formulario.requestSubmit();
+});
+formulario.elements["disponible"].addEventListener("change", () => {
     formulario.requestSubmit();
 });
 formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const busqueda = formulario.elements["q"].value.trim();
-    const categoria = formulario.elements["categoria"].value;
+    const parametros = new URLSearchParams(new FormData(formulario));
 
     try {
-        const respuesta = await fetch(
-            `/api/libros/?q=${encodeURIComponent(busqueda)}&categoria=${encodeURIComponent(categoria)}`
-        );
+       const respuesta = await fetch(`/api/libros/?${parametros}`);
 
         if (!respuesta.ok) {
             throw new Error("Error al consultar la API");
@@ -30,6 +33,8 @@ formulario.addEventListener("submit", async (event) => {
 
 function mostrarLibros(libros) {
     resultados.replaceChildren();
+    numeroResultados.textContent =
+    `${libros.length} resultado${libros.length === 1 ? "" : "s"}`;
 
     if (libros.length === 0) {
         const mensaje = document.createElement("p");
@@ -39,71 +44,51 @@ function mostrarLibros(libros) {
     }
 
     libros.forEach(libro => {
-        const columna = document.createElement("div");
-        columna.className = "col-md-6 col-lg-4";
+        const tarjeta = plantilla.content.cloneNode(true);
 
-        const tarjeta = document.createElement("div");
-        tarjeta.className = "card h-100 pt-3";
-
-        const imagen = document.createElement("img");
-        imagen.src = libro.portada || resultados.dataset.sinPortada;
-        imagen.className = "card-img-top portada-catalogo";
-        imagen.alt = libro.portada
-            ? `Portada de ${libro.titulo}`
-            : "Portada no disponible";
-
-        const cuerpo = document.createElement("div");
-        cuerpo.className = "card-body";
-
-        const titulo = document.createElement("h2");
-        titulo.className = "card-title h5";
-
-        const enlace = document.createElement("a");
-        enlace.href = `/libros/${libro.id}/`;
-        enlace.className = "text-decoration-none";
-        enlace.textContent = libro.titulo;
-
-        titulo.appendChild(enlace);
-        cuerpo.appendChild(titulo);
-
-        const datos = {
-            "Autores": libro.autores.join(", "),
-            "Categorías": libro.categorias.join(", "),
-            "Editorial": libro.editorial,
-            "Año": libro.anio_publicacion
-        };
-
-        for (const [etiqueta, valor] of Object.entries(datos)) {
-            const parrafo = document.createElement("p");
-            parrafo.className = "card-text";
-
-            const texto = document.createElement("strong");
-            texto.textContent = `${etiqueta}: `;
-
-            parrafo.append(texto, valor ?? "");
-            cuerpo.appendChild(parrafo);
+        const imagen = tarjeta.querySelector(".portada-catalogo");
+        if (libro.portada) {
+            imagen.src = libro.portada;
+            imagen.alt = `Portada de ${libro.titulo}`;
         }
 
-        const disponibilidad = document.createElement("p");
-        disponibilidad.className = "card-text";
+        const titulo = tarjeta.querySelector(".titulo");
+        titulo.href = `/libros/${libro.id}/`;
+        titulo.textContent = libro.titulo;
 
-        const etiqueta = document.createElement("strong");
-        etiqueta.textContent = "Disponibilidad: ";
+        tarjeta.querySelector(".autores").textContent =
+            libro.autores.join(", ") || "Sin autores registrados";
 
-        const estado = document.createElement("span");
-        estado.className = libro.disponibles > 0
-            ? "text-success"
-            : "text-danger";
+        tarjeta.querySelector(".categorias").textContent =
+            libro.categorias.join(", ") || "Sin categorías registradas";
 
-        estado.textContent = libro.disponibles > 0
-            ? `${libro.disponibles} ejemplar(es) disponible(s)`
-            : "No disponible";
+        tarjeta.querySelector(".editorial").textContent =
+            libro.editorial ?? "";
 
-        disponibilidad.append(etiqueta, estado);
-        cuerpo.appendChild(disponibilidad);
+        tarjeta.querySelector(".anio").textContent =
+            libro.anio_publicacion ?? "";
 
-        tarjeta.append(imagen, cuerpo);
-        columna.appendChild(tarjeta);
-        resultados.appendChild(columna);
+        const disponibilidad = tarjeta.querySelector(".disponibilidad");
+const icono = tarjeta.querySelector(".icono-disponibilidad");
+const cantidad = libro.disponibles;
+const disponible = cantidad > 0;
+
+icono.classList.toggle("bi-check-circle", disponible);
+icono.classList.toggle("bi-x-circle", !disponible);
+
+for (const elemento of [icono, disponibilidad]) {
+    elemento.classList.toggle("text-success", disponible);
+    elemento.classList.toggle("text-danger", !disponible);
+}
+
+if (!disponible) {
+    disponibilidad.textContent = "No disponible";
+} else if (cantidad === 1) {
+    disponibilidad.textContent = "1 ejemplar disponible";
+} else {
+    disponibilidad.textContent = `${cantidad} ejemplares disponibles`;
+}
+
+        resultados.appendChild(tarjeta);
     });
 }
