@@ -1,59 +1,11 @@
-﻿@use "sass:color";
-@use "variables" as *;
+﻿@use "variables" as *;
 
-// Obtener los componentes RGB de un color
-@function to-rgb($color) {
-    @return color.channel($color, "red", $space: rgb),
-            color.channel($color, "green", $space: rgb),
-            color.channel($color, "blue", $space: rgb);
-}
-
-// Fondo y enlaces del panel
+// Fondo del panel de administración
 .app-main {
     background-color: $light;
-    --bs-link-color-rgb: #{to-rgb($primary)};
-    --bs-link-hover-color-rgb: #{to-rgb(color.scale($primary, $lightness: -20%))};
 }
 
-// Menú lateral
-.app-sidebar {
-    --bs-secondary-bg-rgb: #{to-rgb($primary)};
-}
-
-// Botones principales
-.btn-primary,
-.btn-success {
-    --bs-btn-color: #fff;
-    --bs-btn-bg: #{$primary};
-    --bs-btn-border-color: #{$primary};
-}
-
-// Botones con borde
-.btn-outline-success {
-    --bs-btn-color: #{$primary};
-    --bs-btn-border-color: #{$primary};
-}
-
-// Estados comunes de los botones
-.btn-primary,
-.btn-success,
-.btn-outline-success {
-    --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: #{$dark};
-    --bs-btn-hover-border-color: #{$dark};
-    --bs-btn-active-bg: #{$dark};
-    --bs-btn-active-border-color: #{$dark};
-}
-
-// Botón del calendario
-.datetimeshortcuts button {
-    background: transparent;
-    border: 0;
-    padding: 0.25rem;
-    color: $primary;
-    border-radius: var(--bs-border-radius);
-
-    &:hover {
-        background-color: var(--bs-tertiary-bg);
-    }
+// Casillas de verificación
+.app-main input[type="checkbox"] {
+    accent-color: $primary;
 }

@@ -18,7 +18,7 @@ class Autor(models.Model):
 
 class Categoria(models.Model):
     nombre = models.CharField(max_length=100, unique=True)
-    descripcion = models.TextField(blank=True)
+    descripcion = models.TextField(verbose_name="Descripción",blank=True)
 
     class Meta:
         verbose_name = "Categoría"
@@ -27,12 +27,12 @@ class Categoria(models.Model):
         return self.nombre
 
 class Libro(models.Model):
-    titulo = models.CharField(max_length=200)
-    isbn = models.CharField(max_length=13, unique=True)
+    titulo = models.CharField(verbose_name="Título",max_length=200)
+    isbn = models.CharField(verbose_name="ISBN",max_length=13, unique=True)
     editorial = models.CharField(max_length=150)
-    anio_publicacion = models.PositiveIntegerField()
+    anio_publicacion = models.PositiveIntegerField(verbose_name="Año de publicación")
     autores = models.ManyToManyField(Autor)
-    categorias = models.ManyToManyField(Categoria)
+    categorias = models.ManyToManyField(Categoria,verbose_name="Categorías")
     portada = models.ImageField(
         upload_to="portadas/",
         blank=True
@@ -84,6 +84,7 @@ class Socio(models.Model):
     nombre = models.CharField(max_length=100)
     apellidos = models.CharField(max_length=150)
     telefono = models.CharField(
+        verbose_name="Teléfono",
         max_length=20,
         validators=[
             RegexValidator(
@@ -93,6 +94,7 @@ class Socio(models.Model):
         ]
     )
     fecha_alta = models.DateField(
+        verbose_name="Fecha de alta",
         validators=[
             MaxValueValidator(
                 limit_value=timezone.localdate,
@@ -107,9 +109,10 @@ class Socio(models.Model):
 class Prestamo(models.Model):
     socio = models.ForeignKey(Socio, on_delete=models.PROTECT)
     ejemplar = models.ForeignKey(Ejemplar, on_delete=models.PROTECT)
-    fecha_prestamo = models.DateField()
-    fecha_vencimiento = models.DateField()
-    fecha_devolucion = models.DateField(null=True, blank=True)
+    fecha_prestamo = models.DateField(verbose_name="Fecha de préstamo")
+    fecha_vencimiento = models.DateField(verbose_name="Fecha de vencimiento")
+    fecha_devolucion = models.DateField(
+        verbose_name="Fecha de devolución",null=True, blank=True)
 
     class Meta:
         verbose_name = "Préstamo"

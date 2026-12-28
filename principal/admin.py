@@ -4,9 +4,24 @@ from .models import Autor, Categoria, Libro, Ejemplar, Socio, Prestamo
 from .forms import PrestamoForm
 
 # Register your models here.
-admin.site.register(Autor)
-admin.site.register(Categoria)
-admin.site.register(Libro)
+@admin.register(Autor)
+class AutorAdmin(admin.ModelAdmin):
+    list_display = ("nombre",)
+    search_fields = ("nombre",)
+    ordering = ("nombre",)
+
+@admin.register(Categoria)
+class CategoriaAdmin(admin.ModelAdmin):
+    list_display = ("nombre", "descripcion")
+    search_fields = ("nombre", "descripcion")
+    ordering = ("nombre",)
+
+@admin.register(Libro)
+class LibroAdmin(admin.ModelAdmin):
+    list_display = ("titulo", "isbn", "editorial", "anio_publicacion")
+    search_fields = ("titulo", "isbn", "autores__nombre")
+    list_filter = ("categorias",)
+    ordering = ("titulo",)
 
 @admin.register(Ejemplar)
 class EjemplarAdmin(admin.ModelAdmin):
@@ -15,7 +30,11 @@ class EjemplarAdmin(admin.ModelAdmin):
     list_filter = ("estado",)
     search_fields = ("codigo_inventario", "libro__titulo")
 
-admin.site.register(Socio)
+@admin.register(Socio)
+class SocioAdmin(admin.ModelAdmin):
+    list_display = ("apellidos", "nombre", "usuario","telefono", "fecha_alta")
+    search_fields = ("apellidos", "nombre", "telefono", "usuario__username")
+    ordering = ("apellidos", "nombre")
 
 class EstadoPrestamoFilter(admin.SimpleListFilter):
     title = "Estado"

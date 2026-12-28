@@ -57,21 +57,21 @@
 
     {% if perms.principal.add_libro %}
         <a href="{% url 'admin:principal_libro_add' %}"
-           class="btn btn-success">
+           class="btn btn-primary">
             <i class="fas fa-book me-2"></i>Añadir libro
         </a>
     {% endif %}
 
     {% if perms.principal.add_prestamo %}
         <a href="{% url 'admin:principal_prestamo_add' %}"
-           class="btn btn-success">
+           class="btn btn-primary">
             <i class="fas fa-exchange-alt me-2"></i>Registrar préstamo
         </a>
     {% endif %}
 
     {% if perms.principal.add_socio %}
         <a href="{% url 'admin:principal_socio_add' %}"
-           class="btn btn-success">
+           class="btn btn-primary">
             <i class="fas fa-user-plus me-2"></i>Añadir socio
         </a>
     {% endif %}

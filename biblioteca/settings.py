@@ -198,7 +198,6 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 JAZZMIN_SETTINGS = {
-    "show_ui_builder": False,
     "site_title": "Gestión de la biblioteca",
     "site_header": "Biblioteca",
     "site_brand": "Biblioteca",
@@ -208,6 +207,7 @@ JAZZMIN_SETTINGS = {
     "copyright": "María del Pilar Alegre Ramos",
     "custom_css": "css/admin-custom.css",
     "use_google_fonts_cdn": False,
+    "search_model": "principal.Libro",
     "icons": {
         "auth": "fas fa-users-cog",
         "auth.user": "fas fa-user",
@@ -245,13 +245,15 @@ JAZZMIN_SETTINGS = {
 }
 
 JAZZMIN_UI_TWEAKS = {
-    "accent": "accent-success",
+    "primary": "#325749",
+    "sidebar": "text-bg-primary",
+    "sidebar_theme": "dark",
     "button_classes": {
         "primary": "btn-primary",
-        "secondary": "btn-secondary",
-        "info": "btn-outline-success",
+        "secondary": "btn-outline-primary",
+        "info": "btn-outline-primary",
         "warning": "btn-warning",
         "danger": "btn-danger",
-        "success": "btn-success",
+        "success": "btn-primary",
     },
 }
