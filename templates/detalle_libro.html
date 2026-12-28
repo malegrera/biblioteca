@@ -4,22 +4,22 @@
 {% block title %}{{ libro.titulo }} | Biblioteca{% endblock %}
 
 {% block content %}
-    <section class="py-5">
+    <section class="pb-5">
         <div class="row g-4">
             <div class="col-md-4">
                 {% if libro.portada %}
                     <img src="{{ libro.portada.url }}"
-                         class="img-fluid"
+                         class="img-fluid portada-detalle d-block mx-auto rounded"
                          alt="Portada de {{ libro.titulo }}">
                 {% else %}
                     <img src="{% static 'img/sinportada.png' %}"
-                         class="img-fluid"
+                         class="img-fluid portada-detalle d-block mx-auto rounded"
                          alt="Portada no disponible">
                 {% endif %}
             </div>
 
             <div class="col-md-8">
-                <h1 class="display-5 fw-bold text-primary mb-4">
+                <h1 class="fw-bold text-primary mb-4">
                     {{ libro.titulo }}
                 </h1>
 
@@ -44,18 +44,20 @@
                         Sin categorías registradas
                     {% endfor %}
                 </p>
-<p>
-    <strong>Disponibilidad:</strong>
-    {% if disponibles > 0 %}
-        <span class="text-success">
-            {{ disponibles }} ejemplar(es) disponible(s)
+                <p>
+                    <strong>Disponibilidad:</strong>
+                    {% if disponibles > 0 %}
+                        <span class="text-primary fw-bold">
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            {{ disponibles }} ejemplar{{ disponibles|pluralize:"es" }} disponible{{ disponibles|pluralize }}
         </span>
-    {% else %}
-        <span class="text-danger">
+                    {% else %}
+                        <span class="text-danger fw-bold">
+            <i class="bi bi-x-circle" aria-hidden="true"></i>
             No disponible
         </span>
-    {% endif %}
-</p>
+                    {% endif %}
+                </p>
                 <a href="{% url 'catalogo' %}" class="btn btn-primary mt-3">
                     Volver al catálogo
                 </a>

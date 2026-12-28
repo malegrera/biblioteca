@@ -1,6 +1,7 @@
 ﻿from django.urls import path
 from . import views
 from django.contrib.auth import views as auth_views
+from django.views.generic import TemplateView
 
 urlpatterns = [
     path("catalogo/", views.catalogo, name="catalogo"),
@@ -16,6 +17,26 @@ urlpatterns = [
     name="logout"
     ),
     path("mis-prestamos/", views.mis_prestamos, name="mis_prestamos"),
+    path(
+        "aviso-legal/",
+        TemplateView.as_view(template_name="aviso_legal.html"),
+        name="aviso_legal"
+    ),
+    path(
+        "privacidad/",
+        TemplateView.as_view(template_name="privacidad.html"),
+        name="privacidad"
+    ),
+    path(
+        "accesibilidad/",
+        TemplateView.as_view(template_name="accesibilidad.html"),
+        name="accesibilidad"
+    ),
+    path(
+        "cookies/",
+        TemplateView.as_view(template_name="cookies.html"),
+        name="cookies"
+    ),
     path(
     "api/libros/",
     views.LibroListAPIView.as_view(),

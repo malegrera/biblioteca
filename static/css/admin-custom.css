@@ -1,9 +1,1 @@
-﻿/* Fondo del panel */
-.app-main {
-    background-color: #f7f5f0;
-}
-
-/* Menú lateral */
-.app-sidebar {
-    --bs-secondary-bg-rgb: 53, 92, 75;
-}
+.app-main{background-color:#f5f3ed;--bs-link-color-rgb: 50, 87, 73;--bs-link-hover-color-rgb: 40, 69.6, 58.4}.app-sidebar{--bs-secondary-bg-rgb: 50, 87, 73}.btn-primary,.btn-success{--bs-btn-color: #fff;--bs-btn-bg: #325749;--bs-btn-border-color: #325749}.btn-outline-success{--bs-btn-color: #325749;--bs-btn-border-color: #325749}.btn-primary,.btn-success,.btn-outline-success{--bs-btn-hover-color: #fff;--bs-btn-hover-bg: #26352e;--bs-btn-hover-border-color: #26352e;--bs-btn-active-bg: #26352e;--bs-btn-active-border-color: #26352e}

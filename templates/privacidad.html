@@ -1,0 +1,32 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Política de privacidad | Biblioteca{% endblock %}
+
+{% block content %}
+    <h1 class="text-primary mb-4">Política de privacidad</h1>
+
+    <p>
+        Esta aplicación ha sido desarrollada con fines académicos
+        como parte de un Trabajo Final de Máster.
+    </p>
+
+    <h2 class="h4 mt-4">Datos personales</h2>
+    <p>
+        Los datos de los socios utilizados en esta versión son
+        ficticios y se han creado exclusivamente para demostrar
+        el funcionamiento de la aplicación.
+    </p>
+
+    <h2 class="h4 mt-4">Acceso a la información</h2>
+    <p>
+        El acceso a la información está limitado en función del
+        perfil de usuario. Cada socio puede consultar únicamente
+        sus propios préstamos.
+    </p>
+
+    <h2 class="h4 mt-4">Uso de cookies</h2>
+    <p>
+        Para obtener más información, puede consultar nuestra
+        <a href="{% url 'cookies' %}">política de cookies</a>.
+    </p>
+{% endblock %}

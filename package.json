@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "css:dev": "sass --watch static/scss/custom.scss static/css/bootstrap-custom.css",
-    "css:build": "sass --style=compressed --no-source-map static/scss/custom.scss static/css/bootstrap-custom.css",
-    "heroku-postbuild": "npm run css:build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+      "css:dev": "sass --watch static/scss/custom.scss:static/css/bootstrap-custom.css static/scss/admin-custom.scss:static/css/admin-custom.css",
+      "css:build": "sass --style=compressed --no-source-map static/scss/custom.scss:static/css/bootstrap-custom.css static/scss/admin-custom.scss:static/css/admin-custom.css",
+      "heroku-postbuild": "npm run css:build",
+      "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",

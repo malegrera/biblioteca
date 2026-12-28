@@ -1,10 +1,6 @@
 ﻿// Colores personalizados
-$primary: #325749;
-$secondary: #668a77;
-$success: #60876a;
-$light: #f5f3ed;
-$dark: #26352e;
-$accent: #c5a675;
+@use "variables" as *;
+
 $body-color: $dark;
 $body-bg: $light;
 
@@ -42,6 +38,11 @@ $border-radius: 0.75rem;
 .portada-catalogo {
     height: clamp(10rem, 16vw, 15rem);
     object-fit: contain;
+}
+
+// Portada de la ficha de detalle del libro
+.portada-detalle {
+    max-height: clamp(14rem, 30vw, 24rem);
 }
 
 // Imagen de la página de inicio

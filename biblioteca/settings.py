@@ -178,6 +178,11 @@ LOGIN_REDIRECT_URL = "inicio"
 LOGOUT_REDIRECT_URL = "inicio"
 LOGIN_URL = "login"
 
+# Finalizar la sesión y la cookie CSRF al cerrar el navegador
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+CSRF_COOKIE_AGE = None
+
+
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticatedOrReadOnly",
@@ -199,9 +204,44 @@ JAZZMIN_SETTINGS = {
     "site_logo": "img/logo.png",
     "site_logo_classes": "rounded",
     "welcome_sign": "Gestión de la biblioteca",
-    "copyright": "Biblioteca de la asociación sindical",
+    "copyright": "María del Pilar Alegre Ramos",
     "custom_css": "css/admin-custom.css",
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-users",
+        "principal": "fas fa-book-open",
+        "principal.autor": "fas fa-feather-alt",
+        "principal.categoria": "fas fa-tags",
+        "principal.libro": "fas fa-book",
+        "principal.ejemplar": "fas fa-copy",
+        "principal.socio": "fas fa-id-card",
+        "principal.prestamo": "fas fa-exchange-alt",
+    },
+    "order_with_respect_to": [
+        "principal",
+        "principal.libro",
+        "principal.ejemplar",
+        "principal.prestamo",
+        "principal.socio",
+        "principal.autor",
+        "principal.categoria",
+        "auth",
+        "auth.user",
+        "auth.group",
+    ],
     "topmenu_links": [
         {"name": "Volver a la biblioteca", "url": "inicio"},
 ],
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-secondary",
+        "info": "btn-outline-success",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success",
+    },
 }

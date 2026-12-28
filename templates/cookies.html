@@ -1,0 +1,53 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Política de cookies | Biblioteca{% endblock %}
+
+{% block content %}
+    <h1 class="text-primary mb-4">Política de cookies</h1>
+
+    <p>
+        Esta aplicación utiliza cookies técnicas propias necesarias
+        para su funcionamiento y seguridad.
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th scope="col">Cookie</th>
+                    <th scope="col">Finalidad</th>
+                    <th scope="col">Duración</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>sessionid</td>
+                    <td>Mantener la sesión del usuario autenticado.</td>
+                    <td>Hasta el cierre del navegador.</td>
+                </tr>
+                <tr>
+                    <td>csrftoken</td>
+                    <td>Proteger los formularios frente a ataques
+                        de falsificación de peticiones entre sitios (CSRF).</td>
+                    <td>Hasta el cierre del navegador.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="h4 mt-4">Consentimiento</h2>
+    <p>
+        De acuerdo con el artículo 22.2 de la Ley 34/2002, de 11 de julio,
+        de servicios de la sociedad de la información y de comercio
+        electrónico, las cookies estrictamente necesarias para prestar
+        el servicio solicitado por el usuario están exentas de
+        consentimiento previo.
+    </p>
+
+    <h2 class="h4 mt-4">Desactivación de las cookies</h2>
+    <p>
+        El usuario puede bloquear o eliminar las cookies desde la
+        configuración de su navegador. Su desactivación puede impedir
+        el correcto funcionamiento de la aplicación.
+    </p>
+{% endblock %}

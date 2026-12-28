@@ -9,21 +9,21 @@
     <link rel="stylesheet" href="{% static 'css/bootstrap-custom.css' %}">
     <link rel="stylesheet" href="{% static 'bootstrap-icons/bootstrap-icons.min.css' %}">
 </head>
-<body class="bg-light">
+<body class="bg-light d-flex flex-column min-vh-100">
 <header>
     <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
         <div class="container">
-<a class="navbar-brand d-flex align-items-center gap-2"
-   href="{% url 'inicio' %}">
-    <img src="{% static 'img/logo.png' %}"
-         alt="Logotipo del sindicato"
-         width="45"
-         height="45"
-         class="rounded-3"
-         style="object-fit: contain;">
+            <a class="navbar-brand d-flex align-items-center gap-2"
+               href="{% url 'inicio' %}">
+                <img src="{% static 'img/logo.png' %}"
+                     alt="Logotipo del sindicato"
+                     width="45"
+                     height="45"
+                     class="rounded-3"
+                     style="object-fit: contain;">
 
-    <span>Biblioteca de la asociación</span>
-</a>
+                <span>Biblioteca de la asociación</span>
+            </a>
 
             <button class="navbar-toggler" type="button"
                     data-bs-toggle="collapse"
@@ -84,13 +84,50 @@
         </div>
     </nav>
 </header>
-<main class="container py-4">
+<main class="container py-4 flex-grow-1">
     {% block content %}
     {% endblock %}
 </main>
-<footer class="border-top py-3 mt-5">
-    <div class="container text-center text-muted">
-        <small>Aplicación de gestión de biblioteca</small>
+<footer class="bg-primary text-white text-center mt-5">
+    <div class="container py-4">
+
+        <i class="bi bi-book fs-2" aria-hidden="true"></i>
+
+        <nav class="d-flex justify-content-center flex-wrap gap-4 mt-3"
+             aria-label="Navegación del pie de página">
+            <a class="link-light text-decoration-none"
+               href="{% url 'inicio' %}">Inicio</a>
+
+            <a class="link-light text-decoration-none"
+               href="{% url 'catalogo' %}">Catálogo</a>
+
+            {% if user.is_authenticated and not user.is_staff %}
+                <a class="link-light text-decoration-none"
+                   href="{% url 'mis_prestamos' %}">Mis préstamos</a>
+            {% endif %}
+        </nav>
+        <nav class="d-flex justify-content-center flex-wrap gap-3 mt-3 small"
+             aria-label="Información legal">
+            <a class="link-light text-decoration-none"
+               href="{% url 'aviso_legal' %}">Aviso legal</a>
+
+            <a class="link-light text-decoration-none"
+               href="{% url 'privacidad' %}">Política de privacidad</a>
+
+            <a class="link-light text-decoration-none"
+               href="{% url 'cookies' %}">Política de cookies</a>
+
+            <a class="link-light text-decoration-none"
+               href="{% url 'accesibilidad' %}">Accesibilidad</a>
+        </nav>
+    </div>
+
+    <div class="border-top border-white border-opacity-25 py-3">
+        <small>
+            {% now "Y" as anio %}
+            &copy; 2026{% if anio != "2026" %}&ndash;{{ anio }}{% endif %}
+            María del Pilar Alegre Ramos
+        </small>
     </div>
 </footer>
 

@@ -1,0 +1,119 @@
+﻿{% extends "admin/index.html" %}
+{% load indicadores %}
+
+{% block content %}
+
+    {% resumen_biblioteca as resumen %}
+
+    <h2 class="h4 mb-3">Resumen de actividad</h2>
+
+    <div class="row gy-3 mb-4">
+
+        <div class="col-6 col-lg-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-book fs-3 text-success"></i>
+                    <h3 class="mt-2">{{ resumen.libros }}</h3>
+                    <span>Libros</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-copy fs-3 text-success"></i>
+                    <h3 class="mt-2">{{ resumen.ejemplares }}</h3>
+                    <span>Ejemplares</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-id-card fs-3 text-success"></i>
+                    <h3 class="mt-2">{{ resumen.socios }}</h3>
+                    <span>Socios</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-exchange-alt fs-3 text-success"></i>
+                    <h3 class="mt-2">{{ resumen.prestamos_activos }}</h3>
+                    <span>Préstamos activos</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="h4 mb-3">Accesos rápidos</h2>
+
+<div class="d-flex flex-wrap gap-3 mb-4">
+
+    {% if perms.principal.add_libro %}
+        <a href="{% url 'admin:principal_libro_add' %}"
+           class="btn btn-success">
+            <i class="fas fa-book me-2"></i>Añadir libro
+        </a>
+    {% endif %}
+
+    {% if perms.principal.add_prestamo %}
+        <a href="{% url 'admin:principal_prestamo_add' %}"
+           class="btn btn-success">
+            <i class="fas fa-exchange-alt me-2"></i>Registrar préstamo
+        </a>
+    {% endif %}
+
+    {% if perms.principal.add_socio %}
+        <a href="{% url 'admin:principal_socio_add' %}"
+           class="btn btn-success">
+            <i class="fas fa-user-plus me-2"></i>Añadir socio
+        </a>
+    {% endif %}
+
+</div>
+
+    {% load log %}
+{% get_admin_log 5 as acciones for_user user %}
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="h4 mb-0">Actividad reciente</h2>
+    </div>
+
+    <div class="card-body">
+        {% for accion in acciones %}
+            <div class="d-flex justify-content-between
+                        flex-wrap py-2 border-bottom">
+                <span>
+                    {% if accion.is_addition %}
+                        <i class="fas fa-plus-circle text-success me-2"></i>
+                        Alta
+                    {% elif accion.is_change %}
+                        <i class="fas fa-edit text-success me-2"></i>
+                        Modificación
+                    {% elif accion.is_deletion %}
+                        <i class="fas fa-trash text-danger me-2"></i>
+                        Eliminación
+                    {% endif %}
+
+                    {{ accion.object_repr }}
+                </span>
+
+                <small class="text-muted">
+                    Hace {{ accion.action_time|timesince }}
+                </small>
+            </div>
+        {% empty %}
+            <p class="mb-0">No hay acciones recientes.</p>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}
