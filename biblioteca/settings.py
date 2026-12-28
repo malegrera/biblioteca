@@ -126,7 +126,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'es'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Europe/Madrid'
 
 USE_I18N = True
 
@@ -198,6 +198,7 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 JAZZMIN_SETTINGS = {
+    "show_ui_builder": False,
     "site_title": "Gestión de la biblioteca",
     "site_header": "Biblioteca",
     "site_brand": "Biblioteca",
@@ -206,6 +207,7 @@ JAZZMIN_SETTINGS = {
     "welcome_sign": "Gestión de la biblioteca",
     "copyright": "María del Pilar Alegre Ramos",
     "custom_css": "css/admin-custom.css",
+    "use_google_fonts_cdn": False,
     "icons": {
         "auth": "fas fa-users-cog",
         "auth.user": "fas fa-user",
@@ -232,10 +234,18 @@ JAZZMIN_SETTINGS = {
     ],
     "topmenu_links": [
         {"name": "Volver a la biblioteca", "url": "inicio"},
-],
+    ],
+    "usermenu_links": [
+        {
+            "name": "Volver a la biblioteca",
+            "url": "inicio",
+            "icon": "fas fa-home",
+        },
+    ],
 }
 
 JAZZMIN_UI_TWEAKS = {
+    "accent": "accent-success",
     "button_classes": {
         "primary": "btn-primary",
         "secondary": "btn-secondary",

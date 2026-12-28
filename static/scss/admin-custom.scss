@@ -44,3 +44,16 @@
     --bs-btn-active-bg: #{$dark};
     --bs-btn-active-border-color: #{$dark};
 }
+
+// Botón del calendario
+.datetimeshortcuts button {
+    background: transparent;
+    border: 0;
+    padding: 0.25rem;
+    color: $primary;
+    border-radius: var(--bs-border-radius);
+
+    &:hover {
+        background-color: var(--bs-tertiary-bg);
+    }
+}
