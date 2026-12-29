@@ -92,3 +92,27 @@ $border-radius: 0.75rem;
         }
     }
 }
+
+// Sombras de las tarjetas
+.tarjeta-sombra {
+    box-shadow: 0 3px 12px rgba($dark, 0.08);
+    transition: box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+    .tarjeta-sombra:hover {
+        box-shadow: 0 6px 18px rgba($dark, 0.13);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-sombra {
+        transition: none;
+    }
+}
+
+// Degradado de la cabecera de inicio
+.cabecera-inicio {
+    background: linear-gradient(0deg, #e7efe8, $light);
+    border-radius: $border-radius;
+}

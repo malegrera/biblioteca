@@ -4,7 +4,7 @@
 
 {% block content %}
 
-    <section class="py-3 text-center">
+    <section class="py-3 text-center cabecera-inicio">
         <img src="{% static 'img/hero.png' %}"
              alt="Ilustración de una biblioteca"
              class="img-fluid rounded-3 mb-4 hero-biblioteca"
@@ -44,7 +44,7 @@
     <section class="py-4">
         <div class="row g-4">
             <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
+                <div class="card h-100 tarjeta-sombra">
                     <div class="card-body text-center p-4">
                         <h2 class="h5 text-primary">
                             <i class="bi bi-book" aria-hidden="true"></i>
@@ -60,7 +60,7 @@
             </div>
 
             <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
+                <div class="card h-100 tarjeta-sombra">
                     <div class="card-body text-center p-4">
                         <h2 class="h5 text-primary">
                             <i class="bi bi-check-circle" aria-hidden="true"></i>
@@ -78,7 +78,7 @@
             </div>
 
             <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
+                <div class="card h-100 tarjeta-sombra">
                     <div class="card-body text-center p-4">
                         {% if user.is_staff %}
                             <h2 class="h5 text-primary">
