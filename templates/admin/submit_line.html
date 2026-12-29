@@ -1,0 +1,13 @@
+﻿{% extends "admin/submit_line.html" %}
+{% load admin_urls %}
+
+{% block extra-actions %}
+    {{ block.super }}
+    {% if show_save and not is_popup and has_view_permission %}
+        {% url opts|admin_urlname:'changelist' as listado %}
+        <a href="{% add_preserved_filters listado %}"
+           class="btn btn-light">
+            Cancelar
+        </a>
+    {% endif %}
+{% endblock %}
