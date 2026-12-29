@@ -35,18 +35,21 @@
             </button>
 
             <div class="collapse navbar-collapse" id="menuPrincipal">
+                {% with pagina=request.resolver_match.url_name %}
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'inicio' %}">
-                            Inicio
-                        </a>
+<a class="nav-link {% if pagina == 'inicio' %}active fw-bold{% endif %}"
+   href="{% url 'inicio' %}"
+   {% if pagina == 'inicio' %}aria-current="page"{% endif %}>
+    Inicio
+</a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'catalogo' %}">
-                            Catálogo
-                        </a>
-                    </li>
+<a class="nav-link {% if pagina == 'catalogo' or pagina == 'detalle_libro' %}active fw-bold{% endif %}"
+   href="{% url 'catalogo' %}"
+   {% if pagina == 'catalogo' %}aria-current="page"{% endif %}>
+    Catálogo
+</a>
                     {% if user.is_authenticated %}
                         {% if user.is_staff %}
                             <li class="nav-item">
@@ -55,11 +58,11 @@
                                 </a>
                             </li>
                         {% else %}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'mis_prestamos' %}">
-                                    Mis préstamos
-                                </a>
-                            </li>
+<a class="nav-link {% if pagina == 'mis_prestamos' %}active fw-bold{% endif %}"
+   href="{% url 'mis_prestamos' %}"
+   {% if pagina == 'mis_prestamos' %}aria-current="page"{% endif %}>
+    Mis préstamos
+</a>
                         {% endif %}
                     {% endif %}
 
@@ -90,13 +93,14 @@
                             </ul>
                         </li>
                     {% else %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'login' %}">
-                                Iniciar sesión
-                            </a>
-                        </li>
+<a class="nav-link {% if pagina == 'login' %}active fw-bold{% endif %}"
+   href="{% url 'login' %}"
+   {% if pagina == 'login' %}aria-current="page"{% endif %}>
+    Iniciar sesión
+</a>
                     {% endif %}
                 </ul>
+                {% endwith %}
             </div>
         </div>
     </nav>
