@@ -16,6 +16,20 @@ urlpatterns = [
     auth_views.LogoutView.as_view(next_page="inicio"),
     name="logout"
     ),
+    path(
+        "cambiar-password/",
+        auth_views.PasswordChangeView.as_view(
+            template_name="password_change_form.html"
+        ),
+        name="password_change"
+    ),
+    path(
+        "cambiar-password/confirmacion/",
+        auth_views.PasswordChangeDoneView.as_view(
+            template_name="password_change_done.html"
+        ),
+        name="password_change_done"
+    ),
     path("mis-prestamos/", views.mis_prestamos, name="mis_prestamos"),
     path(
         "aviso-legal/",

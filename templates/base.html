@@ -64,13 +64,30 @@
                     {% endif %}
 
                     {% if user.is_authenticated %}
-                        <li class="nav-item">
-                            <form method="post" action="{% url 'logout' %}">
-                                {% csrf_token %}
-                                <button type="submit" class="nav-link btn btn-link">
-                                    Cerrar sesión
-                                </button>
-                            </form>
+                        <li class="nav-item dropdown">
+                            <button type="button" class="nav-link dropdown-toggle"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle me-1" aria-hidden="true"></i>
+                                {{ user.get_username }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" data-bs-theme="light">
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'password_change' %}">
+                                        Cambiar contraseña
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <form method="post" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item">
+                                            Cerrar sesión
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
                         </li>
                     {% else %}
                         <li class="nav-item">
