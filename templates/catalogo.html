@@ -27,6 +27,13 @@
                         </option>
                     {% endfor %}
                 </select>
+                <select name="orden" class="form-select" aria-label="Ordenar por">
+                    <option value="">Ordenar por...</option>
+                    <option value="titulo">Título (A-Z)</option>
+                    <option value="-titulo">Título (Z-A)</option>
+                    <option value="-anio">Año (más reciente)</option>
+                    <option value="anio">Año (más antiguo)</option>
+                </select>
                 <button type="submit" class="btn btn-primary">
                     Buscar
                 </button>

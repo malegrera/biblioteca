@@ -9,6 +9,10 @@ formulario.elements["categoria"].addEventListener("change", () => {
 formulario.elements["disponible"].addEventListener("change", () => {
     formulario.requestSubmit();
 });
+formulario.elements["orden"].addEventListener("change", () => {
+    formulario.requestSubmit();
+});
+
 formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
 

@@ -46,6 +46,18 @@ def filtrar_libros(parametros):
     if disponible == "1":
         libros = libros.filter(disponibles__gt=0)
 
+    orden = parametros.get("orden", "")
+
+    criterios = {
+        "titulo": "titulo",
+        "-titulo": "-titulo",
+        "anio": "anio_publicacion",
+        "-anio": "-anio_publicacion",
+    }
+
+    if orden in criterios:
+        libros = libros.order_by(criterios[orden])
+
     return libros
 
 def catalogo(request: object) -> HttpResponse:

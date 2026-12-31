@@ -210,7 +210,6 @@ JAZZMIN_SETTINGS = {
     "copyright": "María del Pilar Alegre Ramos",
     "custom_css": "css/admin-custom.css",
     "use_google_fonts_cdn": False,
-    "search_model": "principal.Libro",
     "icons": {
         "auth": "fas fa-users-cog",
         "auth.user": "fas fa-user",
