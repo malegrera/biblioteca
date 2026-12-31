@@ -25,7 +25,10 @@ class LibroAdmin(admin.ModelAdmin):
 
 @admin.register(Ejemplar)
 class EjemplarAdmin(admin.ModelAdmin):
-    readonly_fields = ("codigo_inventario",)
+    def get_readonly_fields(self, request, obj=None):
+        if obj:
+            return ("codigo_inventario",)
+        return ()
     list_display = ("codigo_inventario", "libro", "estado")
     list_filter = ("estado",)
     search_fields = ("codigo_inventario", "libro__titulo")
