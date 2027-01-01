@@ -10,7 +10,7 @@
     <div class="row gy-3 mb-4">
 
         <div class="col-6 col-lg-3">
-            <div class="card text-center">
+            <div class="card text-center h-100">
                 <div class="card-body">
                     <i class="fas fa-book fs-3 text-success"></i>
                     <h3 class="mt-2">{{ resumen.libros }}</h3>
@@ -20,7 +20,7 @@
         </div>
 
         <div class="col-6 col-lg-3">
-            <div class="card text-center">
+            <div class="card text-center h-100">
                 <div class="card-body">
                     <i class="fas fa-copy fs-3 text-success"></i>
                     <h3 class="mt-2">{{ resumen.ejemplares }}</h3>
@@ -30,7 +30,7 @@
         </div>
 
         <div class="col-6 col-lg-3">
-            <div class="card text-center">
+            <div class="card text-center h-100">
                 <div class="card-body">
                     <i class="fas fa-id-card fs-3 text-success"></i>
                     <h3 class="mt-2">{{ resumen.socios }}</h3>
@@ -40,7 +40,7 @@
         </div>
 
         <div class="col-6 col-lg-3">
-            <div class="card text-center">
+            <div class="card text-center h-100">
                 <div class="card-body">
                     <i class="fas fa-exchange-alt fs-3 text-success"></i>
                     <h3 class="mt-2">{{ resumen.prestamos_activos }}</h3>
@@ -57,22 +57,22 @@
 
     {% if perms.principal.add_libro %}
         <a href="{% url 'admin:principal_libro_add' %}"
-           class="btn btn-primary">
-            <i class="fas fa-book me-2"></i>Añadir libro
+           class="btn btn-primary d-flex flex-column flex-sm-row align-items-center gap-1 gap-sm-2">
+            <i class="fas fa-book"></i>Añadir libro
         </a>
     {% endif %}
 
     {% if perms.principal.add_prestamo %}
         <a href="{% url 'admin:principal_prestamo_add' %}"
-           class="btn btn-primary">
-            <i class="fas fa-exchange-alt me-2"></i>Registrar préstamo
+           class="btn btn-primary d-flex flex-column flex-sm-row align-items-center gap-1 gap-sm-2">
+            <i class="fas fa-exchange-alt"></i>Registrar préstamo
         </a>
     {% endif %}
 
     {% if perms.principal.add_socio %}
         <a href="{% url 'admin:principal_socio_add' %}"
-           class="btn btn-primary">
-            <i class="fas fa-user-plus me-2"></i>Añadir socio
+           class="btn btn-primary d-flex flex-column flex-sm-row align-items-center gap-1 gap-sm-2">
+            <i class="fas fa-user-plus"></i>Añadir socio
         </a>
     {% endif %}
 
