@@ -22,9 +22,9 @@ $body-bg: $light;
 }
 
 $font-family-sans-serif: 'Lato', Arial, sans-serif;
-$h1-font-size: 2.125rem; // 34 px
-$h2-font-size: 1.5rem;   // 24 px
-$font-size-base: 1rem;    // 16 px
+$h1-font-size: 2.125rem;
+$h2-font-size: 1.5rem;
+$font-size-base: 1rem;
 $small-font-size: 0.875em;
 
 // Bordes
@@ -33,6 +33,17 @@ $border-radius: 0.75rem;
 
 // Importar Bootstrap
 @import "../../node_modules/bootstrap/scss/bootstrap";
+
+// Tamaño adaptable del nombre de la biblioteca
+.navbar-brand {
+    font-size: clamp(1rem, 5vw, 1.25rem);
+    margin-right: clamp(0.25rem, 2vw, 1rem);
+
+    img {
+        width: clamp(32px, 10vw, 45px);
+        height: auto;
+    }
+}
 
 // Portadas del catálogo
 .portada-catalogo {

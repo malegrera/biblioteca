@@ -5,7 +5,7 @@
 
     {% resumen_biblioteca as resumen %}
 
-    <h2 class="h4 mb-3">Resumen de actividad</h2>
+    <h2 class="h4 mb-0">Resumen de actividad</h2>
 
     <div class="row gy-3 mb-4">
 
@@ -53,7 +53,7 @@
 
     <h2 class="h4 mb-3">Accesos rápidos</h2>
 
-<div class="d-flex flex-wrap gap-3 mb-4">
+<div class="d-flex flex-colum flex-sm-row gap-2 gap-sm-3 mb-4">
 
     {% if perms.principal.add_libro %}
         <a href="{% url 'admin:principal_libro_add' %}"
