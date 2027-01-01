@@ -45,6 +45,11 @@ $border-radius: 0.75rem;
     }
 }
 
+// Casillas de verificación
+.form-check-input {
+    border-color: $primary;
+}
+
 // Portadas del catálogo
 .portada-catalogo {
     height: clamp(10rem, 16vw, 15rem);
