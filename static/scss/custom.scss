@@ -34,7 +34,7 @@ $border-radius: 0.75rem;
 // Importar Bootstrap
 @import "../../node_modules/bootstrap/scss/bootstrap";
 
-// Tamaño adaptable del nombre de la biblioteca
+// Tamaño adaptable del nav superior de la biblioteca
 .navbar-brand {
     font-size: clamp(1rem, 5vw, 1.25rem);
     margin-right: clamp(0.25rem, 2vw, 1rem);
@@ -47,7 +47,7 @@ $border-radius: 0.75rem;
 
 // Casillas de verificación
 .form-check-input {
-    border-color: $primary;
+    border: 2px solid $primary;
 }
 
 // Portadas del catálogo
